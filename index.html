@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <title>Number Filter Pro</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #f5f7ff;
+      background:
+        radial-gradient(circle at top left, #183c59 0, transparent 35%),
+        radial-gradient(circle at bottom right, #25205a 0, transparent 35%),
+        #080d19;
+      min-height: 100vh;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(920px, 92%);
+      margin: auto;
+      padding: 35px 0 60px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 15px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      font-size: 30px;
+      background: linear-gradient(135deg, #00e5a0, #0878ff);
+      box-shadow: 0 8px 35px #00d99a33;
+    }
+
+    .header h1 {
+      font-size: clamp(27px, 5vw, 40px);
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .header h1 span {
+      color: #00e5a0;
+    }
+
+    .header p {
+      color: #aab5cc;
+      line-height: 1.6;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 7px 14px;
+      border: 1px solid #00e5a044;
+      border-radius: 30px;
+      color: #00e5a0;
+      background: #00e5a011;
+      font-size: 12px;
+    }
+
+    .card {
+      background: #111a2b;
+      border: 1px solid #26344d;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 35px #00000022;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 span {
+      color: #00e5a0;
+      margin-right: 8px;
+    }
+
+    .hint {
+      color: #9ba9c2;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: -7px 0 14px;
+    }
+
+    textarea, input[type="text"] {
+      display: block;
+      width: 100%;
+      background: #091221;
+      color: #f5f7ff;
+      border: 1px solid #30415e;
+      border-radius: 12px;
+      outline: none;
+      padding: 15px;
+      transition: .2s;
+    }
+
+    textarea {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    textarea:focus, input:focus {
+      border-color: #00d99a;
+      box-shadow: 0 0 0 3px #00d99a18;
+    }
+
+    input[type="text"] {
+      min-height: 50px;
+      font-size: 16px;
+    }
+
+    .file-box {
+      display: block;
+      border: 1px dashed #405575;
+      border-radius: 13px;
+      padding: 20px;
+      text-align: center;
+      background: #0b1525;
+      cursor: pointer;
+      color: #b7c5dc;
+      line-height: 1.8;
+    }
+
+    .file-box strong {
+      display: block;
+      color: #00e5a0;
+      font-size: 15px;
+    }
+
+    .file-box input {
+      display: none;
+    }
+
+    .file-name {
+      color: #00e5a0;
+      font-size: 12px;
+      margin-top: 9px;
+      overflow-wrap: anywhere;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(100deg, #00d99a, #0878ff);
+      color: #06121b;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: .2s;
+      margin-top: 16px;
+    }
+
+    .main-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      padding: 19px 10px;
+      text-align: center;
+      background: #111a2b;
+      border: 1px solid #26344d;
+      border-radius: 15px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      color: #00e5a0;
+      margin-bottom: 7px;
+    }
+
+    .stat small {
+      color: #aab5cc;
+      font-size: 12px;
+    }
+
+    .stat:nth-child(3) strong {
+      color: #ffb84d;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      padding: 13px 8px;
+      border: 1px solid #344866;
+      background: #19263b;
+      color: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .action-btn:hover {
+      border-color: #00e5a0;
+      background: #20344a;
+    }
+
+    .message {
+      margin-top: 13px;
+      color: #00e5a0;
+      font-size: 13px;
+      min-height: 18px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      text-align: center;
+      color: #77859e;
+      font-size: 12px;
+      margin-top: 30px;
+      line-height: 1.8;
+    }
+
+    /* Channel popup */
+
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: #020611df;
+      backdrop-filter: blur(9px);
+    }
+
+    .popup {
+      width: min(420px, 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 32px 24px 25px;
+      border: 1px solid #00e5a066;
+      border-radius: 23px;
+      background:
+        radial-gradient(circle at top, #174c4a, transparent 55%),
+        #111a2b;
+      box-shadow: 0 20px 80px #0009;
+      animation: popupIn .45s ease;
+    }
+
+    @keyframes popupIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .popup-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #00d99a, #0878ff);
+      font-size: 35px;
+    }
+
+    .popup h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .popup h2 span {
+      color: #00e5a0;
+    }
+
+    .popup p {
+      color: #bdc9dc;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .follow-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      background: linear-gradient(100deg, #00d99a, #00a9ce);
+      color: #06121b;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .follow-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+    }
+
+    .timer-text {
+      color: #a8b7cd;
+      font-size: 12px;
+      margin-top: 17px;
+    }
+
+    .close-btn {
+      display: none;
+      width: 100%;
+      margin-top: 13px;
+      padding: 12px;
+      border: 1px solid #52617a;
+      border-radius: 11px;
+      background: #1a263a;
+      color: white;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #293951;
+    }
+
+    .close-btn.visible {
+      display: block;
+      animation: popupIn .3s ease;
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding-top: 25px;
+      }
+
+      .card {
+        padding: 17px;
+      }
+
+      .stats {
+        gap: 7px;
+      }
+
+      .stat {
+        padding: 15px 5px;
+      }
+
+      .stat strong {
+        font-size: 21px;
+      }
+
+      .stat small {
+        font-size: 10px;
+      }
+
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- WhatsApp Channel Popup -->
+  <div
+    class="popup-overlay"
+    id="channelPopup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="popupTitle"
+  >
+    <div class="popup">
+      <div class="popup-icon">📢</div>
+
+      <h2 id="popupTitle">
+        JOIN <span>BNN NETWORK</span>
+      </h2>
+
+      <p>
+        අපගේ නිල WhatsApp Channel එක Follow කරලා
+        අලුත්ම Updates සහ Announcements ලබාගන්න.
+        <br><br>
+        Stay connected with BNN Network!
+      </p>
+
+      <a
+        class="follow-btn"
+        href="https://whatsapp.com/channel/0029Vb7d2iWBA1f70oqSUl2V"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>➜</span> &nbsp; FOLLOW CHANNEL
+      </a>
+
+      <div class="timer-text" id="timerText">
+        Close button එක තත්පර 10කින් පෙන්වයි: 10
+      </div>
+
+      <button
+        class="close-btn"
+        id="closePopup"
+        type="button"
+        onclick="closeChannelPopup()"
+      >
+        × CLOSE & CONTINUE
+      </button>
+    </div>
+  </div>
+
+
+  <!-- Main Website -->
+  <main class="container">
+
+    <header class="header">
+      <div class="logo">⚡</div>
+
+      <h1>NUMBER FILTER <span>PRO</span></h1>
+
+      <p>
+        Smart Number Filtering Tool
+        <br>
+        Fast • Simple • Secure
+      </p>
+
+      <div class="status-pill">
+        ● 100% Browser Based Processing
+      </div>
+    </header>
+
+
+    <!-- Upload File -->
+    <section class="card">
+      <h2><span>01</span> Upload Number File</h2>
+
+      <p class="hint">
+        ඔබගේ .TXT හෝ .CSV file එක තෝරන්න.
+        Numbers ටික පහළ box එකට load වේ.
+      </p>
+
+      <label class="file-box" for="numberFile">
+        <strong>📁 CHOOSE YOUR FILE</strong>
+        Tap here to upload TXT / CSV file
+
+        <input
+          type="file"
+          id="numberFile"
+          accept=".txt,.csv,text/plain,text/csv"
+          onchange="loadNumberFile(event)"
+        >
+
+        <div class="file-name" id="fileName">
+          No file selected
+        </div>
+      </label>
+    </section>
+
+
+    <!-- Paste Numbers -->
+    <section class="card">
+      <h2><span>02</span> Enter Phone Numbers</h2>
+
+      <p class="hint">
+        Numbers එකකට එකක් වෙනම line එකක paste කරන්න.
+        Comma සහ semicolon මඟින් වෙන් කළත් පුළුවන්.
+      </p>
+
+      <textarea
+        id="numberList"
+        placeholder="+447123456789&#10;+447987654321&#10;+441234567890"
+        spellcheck="false"
+      ></textarea>
+    </section>
+
+
+    <!-- Pattern -->
+    <section class="card">
+      <h2><span>03</span> Enter Filter Pattern</h2>
+
+      <p class="hint">
+        උදාහරණය: +447...2337
+        <br>
+        ... යනු මැද ඇති ඕනෑම digit ගණනක් සඳහා wildcard එකකි.
+      </p>
+
+      <input
+        type="text"
+        id="pattern"
+        value="+447...2337"
+        placeholder="+447...2337"
+        spellcheck="false"
+      >
+
+      <button class="main-btn" onclick="filterNumbers()">
+        ⚡ FILTER NUMBERS
+      </button>
+
+      <div class="message" id="statusMessage" aria-live="polite"></div>
+    </section>
+
+
+    <!-- Statistics -->
+    <section class="stats">
+      <div class="stat">
+        <strong id="totalCount">0</strong>
+        <small>TOTAL NUMBERS</small>
+      </div>
+
+      <div class="stat">
+        <strong id="matchedCount">0</strong>
+        <small>MATCHED</small>
+      </div>
+
+      <div class="stat">
+        <strong id="notMatchedCount">0</strong>
+        <small>NOT MATCHED</small>
+      </div>
+    </section>
+
+
+    <!-- Results -->
+    <section class="card">
+      <h2><span>04</span> Filter Results</h2>
+
+      <p class="hint">
+        Pattern එකට ගැළපෙන Numbers මෙතැන පෙන්වයි.
+      </p>
+
+      <textarea
+        id="results"
+        placeholder="Your matched numbers will appear here..."
+        readonly
+        spellcheck="false"
+      ></textarea>
+
+      <div class="result-actions">
+        <button class="action-btn" onclick="copyResults()">
+          📋 COPY ALL
+        </button>
+
+        <button class="action-btn" onclick="downloadResults()">
+          ⬇ DOWNLOAD
+        </button>
+
+        <button class="action-btn" onclick="clearAll()">
+          🗑 CLEAR ALL
+        </button>
+      </div>
+
+      <div class="message" id="resultMessage" aria-live="polite"></div>
+    </section>
+
+
+    <footer class="footer">
+      <p>⚡ NUMBER FILTER PRO</p>
+      <p>Powered by BNN NETWORK</p>
+      <p>Your numbers are processed locally in your browser.</p>
+    </footer>
+
+  </main>
+
+
+  <script>
+    // ------------------------------
+    // WhatsApp Popup Timer
+    // ------------------------------
+
+    let remainingSeconds = 10;
+
+    const timerText = document.getElementById("timerText");
+    const closeButton = document.getElementById("closePopup");
+    const popup = document.getElementById("channelPopup");
+
+    const popupTimer = setInterval(() => {
+      remainingSeconds--;
+
+      if (remainingSeconds > 0) {
+        timerText.textContent =
+          "Close button එක තත්පර " +
+          remainingSeconds +
+          "කින් පෙන්වයි";
+      } else {
+        clearInterval(popupTimer);
+
+        timerText.textContent =
+          "දැන් ඔබට කැමති නම් ඉදිරියට යන්න පුළුවන්.";
+
+        closeButton.classList.add("visible");
+        closeButton.focus();
+      }
+    }, 1000);
+
+
+    function closeChannelPopup() {
+      if (remainingSeconds > 0) return;
+
+      popup.style.display = "none";
+    }
+
+
+    // ------------------------------
+    // Upload TXT / CSV
+    // ------------------------------
+
+    function loadNumberFile(event) {
+      const file = event.target.files[0];
+
+      if (!file) return;
+
+      const allowed = /\.(txt|csv)$/i.test(file.name);
+
+      if (!allowed) {
+        alert("Please select a TXT or CSV file.");
+        event.target.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        document.getElementById("numberList").value =
+          e.target.result;
+
+        document.getElementById("fileName").textContent =
+          "Loaded: " + file.name;
+
+        document.getElementById("statusMessage").textContent =
+          "✓ File loaded successfully. Click FILTER NUMBERS.";
+      };
+
+      reader.onerror = function() {
+        document.getElementById("statusMessage").textContent =
+          "Could not read this file.";
+      };
+
+      reader.readAsText(file);
+    }
+
+
+    // ------------------------------
+    // Number Formatting
+    // ------------------------------
+
+    function normalizeNumber(value) {
+      return value.trim().replace(/[^\d+]/g, "");
+    }
+
+    function normalizePattern(value) {
+      return value.trim().replace(/[^\d+\.]/g, "");
+    }
+
+
+    function escapeRegex(value) {
+      return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+
+    // ------------------------------
+    // Filter Numbers
+    // ------------------------------
+
+    function filterNumbers() {
+      const rawText =
+        document.getElementById("numberList").value;
+
+      const rawPattern =
+        document.getElementById("pattern").value;
+
+      const status =
+        document.getElementById("statusMessage");
+
+      const resultMessage =
+        document.getElementById("resultMessage");
+
+      const resultsBox =
+        document.getElementById("results");
+
+      const pattern = normalizePattern(rawPattern);
+
+      const numbers = rawText
+        .split(/[\n,;]+/)
+        .map(normalizeNumber)
+        .filter(number => /^\+?\d+$/.test(number));
+
+      // Remove duplicate input numbers
+      const uniqueNumbers = [...new Set(numbers)];
+
+      if (uniqueNumbers.length === 0) {
+        status.textContent =
+          "⚠ Please paste numbers or upload a number file.";
+
+        return;
+      }
+
+      if (!pattern) {
+        status.textContent =
+          "⚠ Please enter a filter pattern.";
+
+        return;
+      }
+
+      const wildcardCount = (pattern.match(/\.\.\./g) || []).length;
+
+      if (wildcardCount > 1) {
+        status.textContent =
+          "⚠ Please use only one ... wildcard.";
+
+        return;
+      }
+
+      if (pattern.includes("..") && wildcardCount === 0) {
+        status.textContent =
+          "⚠ Use exactly three dots (...) for the wildcard.";
+
+        return;
+      }
+
+      let regex;
+
+      if (wildcardCount === 1) {
+        const parts = pattern.split("...");
+
+        const prefix = escapeRegex(parts[0]);
+        const suffix = escapeRegex(parts[1]);
+
+        regex = new RegExp("^" + prefix + "\\d*" + suffix + "$");
+      } else {
+        regex = new RegExp("^" + escapeRegex(pattern) + "$");
+      }
+
+      const matched = uniqueNumbers.filter(number =>
+        regex.test(number)
+      );
+
+      const notMatched =
+        uniqueNumbers.length - matched.length;
+
+      resultsBox.value = matched.join("\n");
+
+      document.getElementById("totalCount").textContent =
+        uniqueNumbers.length;
+
+      document.getElementById("matchedCount").textContent =
+        matched.length;
+
+      document.getElementById("notMatchedCount").textContent =
+        notMatched;
+
+      status.textContent =
+        "✓ Filtering completed successfully!";
+
+      resultMessage.textContent =
+        matched.length + " matching numbers found.";
+    }
+
+
+    // ------------------------------
+    // Copy Results
+    // ------------------------------
+
+    async function copyResults() {
+      const text =
+        document.getElementById("results").value;
+
+      const message =
+        document.getElementById("resultMessage");
+
+      if (!text) {
+        message.textContent = "No results to copy.";
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        message.textContent = "✓ Results copied successfully!";
+      } catch (error) {
+        const box = document.getElementById("results");
+
+        box.focus();
+        box.select();
+
+        const copied = document.execCommand("copy");
+
+        message.textContent = copied
+          ? "✓ Results copied!"
+          : "Please select and copy the results manually.";
+      }
+    }
+
+
+    // ------------------------------
+    // Download Results
+    // ------------------------------
+
+    function downloadResults() {
+      const text =
+        document.getElementById("results").value;
+
+      const message =
+        document.getElementById("resultMessage");
+
+      if (!text) {
+        message.textContent = "No results to download.";
+        return;
+      }
+
+      const blob = new Blob(
+        [text],
+        { type: "text/plain;charset=utf-8" }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "filtered_numbers.txt";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      URL.revokeObjectURL(url);
+
+      message.textContent = "✓ Download started!";
+    }
+
+
+    // ------------------------------
+    // Clear Everything
+    // ------------------------------
+
+    function clearAll() {
+      document.getElementById("numberList").value = "";
+      document.getElementById("results").value = "";
+
+      document.getElementById("pattern").value =
+        "+447...2337";
+
+      document.getElementById("numberFile").value = "";
+
+      document.getElementById("fileName").textContent =
+        "No file selected";
+
+      document.getElementById("totalCount").textContent = "0";
+      document.getElementById("matchedCount").textContent = "0";
+      document.getElementById("notMatchedCount").textContent = "0";
+
+      document.getElementById("statusMessage").textContent =
+        "All fields cleared.";
+
+      document.getElementById("resultMessage").textContent = "";
+    }
+  </script>
+
+</body>
+</html>
